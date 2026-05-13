@@ -216,3 +216,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Local History for JetBrains IDEs
+.idea
+
+# Config files
+config/config.json
+/config/config.json
