@@ -51,10 +51,61 @@ For the purposes of this project, however, which just wants to use them fairly f
 this is acceptable.
 
 
-## Installation 
+## Installation
+
+### Prerequisites
+
+- Python 3.11+
+- `curl-impersonate` (for web search)
+```bash
+  yay -S curl-impersonate
+```
+- `libmagic` (for file mime detection)
+```bash
+  sudo pacman -S file
+```
+
+### Install
+
+```bash
+git clone https://github.com/WilliBoelke/funke.git
+cd funke
+pip install -e . --break-system-packages
+```
 
 
 ## Usage 
+
+### Indexing
+
+Run the initial index (this will take a few minutes on first run):
+
+```bash
+fk index
+```
+
+### Systemd Timer (optional)
+
+To keep the index updated automatically:
+
+```bash
+mkdir -p ~/.config/systemd/user/
+ln -s /path/to/funke/systemd/funke-indexer.service ~/.config/systemd/user/
+ln -s /path/to/funke/systemd/funke-indexer.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now funke-indexer.timer
+```
+
+### Configuration
+
+Copy the default config:
+
+```bash
+mkdir -p ~/.config/funke
+cp config/config.json ~/.config/funke/config.json
+```
+
+Edit `~/.config/funke/config.json` to set your preferences.
 
 
 ## What is this for? 
