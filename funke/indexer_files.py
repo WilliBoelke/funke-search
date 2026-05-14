@@ -12,11 +12,15 @@ config = load_config()
 mime = magic.Magic(mime=True)
 
 def index_files():
+    global db
+    global timestamp
     home = os.path.expanduser("~")
     traverse_directory_tree(home)
+
+    db.clean_dormant_files(timestamp)
+    db.clean_dormant_directories(timestamp)
+
     db.commit()
-
-
 
 
 def index_directory(path):
@@ -34,9 +38,9 @@ def index_file(path):
     global mime
 
     modified = int(os.path.getmtime(path))
-    # checking if file is there and its last modified time is same as the one in db
     modified_at = db.get_file_modified_at(path)
     if modified_at is not None and modified_at == modified:
+        db.update_file_modified_at(path, modified)
         return
 
     name = str(os.path.basename(path))

@@ -205,3 +205,19 @@ class IndexDatabase:
         cursor = self.conn.cursor()
         cursor.execute("SELECT modified_at FROM directories WHERE path = ?", (path,))
         return cursor.fetchone()
+
+    def update_file_modified_at(self, path: str, modified_at: int):
+        cursor = self.conn.cursor()
+        cursor.execute("UPDATE files SET modified_at = ? WHERE path = ?", (modified_at, path))
+
+    def update_directory_modified_at(self, path: str, modified_at: int):
+        cursor = self.conn.cursor()
+        cursor.execute("UPDATE directories SET modified_at = ? WHERE path = ?", (modified_at, path))
+
+    def clean_dormant_files(self, timestamp: int):
+        cursor = self.conn.cursor()
+        cursor.execute("DELETE FROM files WHERE indexed_at < ?", (timestamp,))
+
+    def clean_dormant_directories(self, timestamp: int):
+        cursor = self.conn.cursor()
+        cursor.execute("DELETE FROM directories WHERE indexed_at < ?", (timestamp,))
